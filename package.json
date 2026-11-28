@@ -1,6 +1,6 @@
 {
   "name": "dsh-tg-mirror",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Single-line Telegram mirror for DSH Web: the current web session is the only conversation, with no topics, separate agents, menus or model selection.",
   "type": "module",
   "main": "./index.js",

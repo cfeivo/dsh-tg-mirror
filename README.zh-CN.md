@@ -55,6 +55,12 @@ profile 中注册 bundle patch（插件 id 保持 `telegram-bot`，以沿用已�
 | `dataDir` | `<dshHome>/telegram` | 覆盖 `status.json` / `mirror.json` 的写入目录。 |
 | `apiHost` | `api.telegram.org` | Telegram Bot API 主机，便于走代理。 |
 | `legacyUiChatId` | 未设置 | 可选，用于清理旧运行时残留的菜单/命令栏。 |
+| `voiceEnabled` | `true` | 每条文字回复后是否额外发一条语音气泡。 |
+| `voiceScript` | `<dshHome>/../dsh-voice/tts.py` | edge-tts 合成脚本路径；也可由 `DSH_TG_MIRROR_VOICE_SCRIPT` 指定。 |
+| `voiceBin` | `python3` | 执行合成脚本的解释器。 |
+| `voiceName` | `zh-CN-XiaoxiaoNeural` | TTS 音色名。 |
+| `voiceMaxChars` | `500` | 单次合成的字数上限。 |
+| `voiceTmpDir` | 系统临时目录 `/dsh-tg-voice` | 临时 mp3 目录，发送后即删。 |
 
 Token 只在运行时从凭据或环境变量读取，绝不写入包、README、状态文件或日志。
 
@@ -63,7 +69,8 @@ Token 只在运行时从凭据或环境变量读取，绝不写入包、README�
 - 文本和图片走官方 `sessionController.prompt()`。
 - 非图片文件因官方 prompt 需要 receiptId，改走同一会话 live agent 的 `followup()`，仍然不新建会话。
 - 附件通过 DSH `attachments.saveImage` / `saveFile` 保存。
-- 回复发出前会去掉 Markdown 标记，让 Telegram 显示的内容和网页一致；长文本按换行切分为不超过 4000 字的片段。
+- **回复恒为纯文本**：只去掉 Markdown 标记，不使用 HTML、不设 `parse_mode`，不渲染表格、不渲染图片/链接；超长文本按换行切分为不超过 4000 字的片段。刻意不支持富格式/图文混编。
+- 文字回复投递成功后，异步发送一条语音气泡（"一条文字一条语音"）。语音由宿主机固定的**本地 TTS 脚本**朗读同一段文字生成，不调用任何模型、agent 或工具，也绝不由模型生成语音内容；语音失败静默忽略，不影响文字与镜像主链路。设 `voiceEnabled: false` 可关闭语音气泡。
 
 ## 隐私与安全
 
