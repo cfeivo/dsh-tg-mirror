@@ -1,0 +1,6 @@
+# dsh-tg-mirror bundle patch
+# The row id stays `telegram-bot` so the existing profile config
+# (allowedUsers / enabled) keeps applying unchanged.
+- insert:
+    - id: telegram-bot
+      name: "dsh-tg-mirror"

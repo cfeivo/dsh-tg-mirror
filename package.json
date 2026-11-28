@@ -1,0 +1,54 @@
+{
+  "name": "dsh-tg-mirror",
+  "version": "1.0.0",
+  "description": "Single-line Telegram mirror for DSH Web: the current web session is the only conversation, with no topics, separate agents, menus or model selection.",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json"
+  },
+  "icon": "./icon.png",
+  "files": [
+    "index.js",
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh-CN.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "PUBLISH.md",
+    "SECURITY.md",
+    "scripts",
+    "icon.png"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "cordis",
+    "telegram",
+    "mirror",
+    "web-session"
+  ],
+  "license": "MIT",
+  "author": {
+    "name": "DSH Mirror Plugin Contributors",
+    "email": "cfeivo@gmail.com"
+  },
+  "bugs": {
+    "email": "cfeivo@gmail.com"
+  },
+  "scripts": {
+    "test": "node scripts/check-privacy.mjs && node --check index.js && node --check lib/app.js",
+    "pack:check": "npm pack --dry-run"
+  }
+}

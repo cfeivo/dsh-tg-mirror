@@ -1,0 +1,19 @@
+{
+  "plugins": [
+    {
+      "name": "dsh-tg-mirror",
+      "version": "1.0.0",
+      "repository": {
+        "type": "git",
+        "url": "https://github.com/<owner>/dsh-tg-mirror"
+      },
+      "engines": {
+        "node": ">=22"
+      },
+      "source": {
+        "url": "https://github.com/<owner>/dsh-tg-mirror/releases/download/v1.0.0/dsh-tg-mirror-1.0.0.tgz",
+        "commit": "<full 40-char commit sha>"
+      }
+    }
+  ]
+}
